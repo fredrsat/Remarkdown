@@ -1,4 +1,4 @@
-# Remardown
+# Remarkdown
 
 Fetches handwritten notes from reMarkable cloud, transcribes to Norwegian markdown via Claude Vision API, and saves `.md` files ready for Obsidian.
 
@@ -16,7 +16,7 @@ rmapi  # follow the auth prompt the first time
 ### 2. Python dependencies
 
 ```bash
-cd ~/Code/Remardown
+cd ~/Code/Remarkdown
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
