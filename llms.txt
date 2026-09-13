@@ -1,0 +1,16 @@
+# Remarkdown
+
+> Fetches handwritten notes from reMarkable cloud and transcribes them to Norwegian Markdown via the Claude Vision API, producing Obsidian-ready .md files.
+
+A single Python script pipeline: documents are fetched from reMarkable cloud (via the `rmapi` CLI), rendered to PNG images per page with `pymupdf`, transcribed by Claude Vision, and saved as `YYYY-MM-DD DocumentName.md` with YAML frontmatter. Supports both v5 and v6 reMarkable `.rm` files (v6 via `rmscene`).
+
+Key features: incremental sync (processed pages tracked in `.processed.json`, only new pages are sent to Claude), optional `--split` mode that divides output into separate notes per `##` heading, and `--batch-size` to control pages per API call. Requires an `ANTHROPIC_API_KEY` in `.env` and a working `rmapi` authentication.
+
+## Docs
+
+- [README.md](https://github.com/fredrsat/Remarkdown/blob/main/README.md): setup (rmapi, Python deps, API key), usage flags, incremental sync, output format
+- [remarkable_to_obsidian_spec.md](https://github.com/fredrsat/Remarkdown/blob/main/remarkable_to_obsidian_spec.md): design spec — goal, pipeline, and behavior of the script
+
+## Source
+
+- [remarkable_to_obsidian.py](https://github.com/fredrsat/Remarkdown/blob/main/remarkable_to_obsidian.py): the entire tool — cloud fetch, rendering, Claude Vision transcription, splitting, incremental sync, CLI
